@@ -1,0 +1,333 @@
+/* ==================== NAVBAR ==================== */
+
+.navbar {
+  background: #ffffff !important;
+  color: #0a0a0a !important;
+  box-shadow: none !important;
+  transition: all 0.3s ease !important;
+  border-bottom: 1px solid transparent;
+}
+
+.navbar.scrolled {
+  background: #ffffff !important;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08) !important;
+  border-bottom-color: #e0e0e0;
+}
+
+.dark .navbar {
+  background: #1a1a1a !important;
+  color: #ffffff !important;
+}
+
+.dark .navbar.scrolled {
+  background: #1a1a1a !important;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.3) !important;
+  border-bottom-color: #404040;
+}
+
+/* ==================== TOOLBAR ==================== */
+
+.navbar-toolbar {
+  padding: 16px 48px !important;
+  max-width: 1400px;
+  margin: 0 auto !important;
+  width: 100%;
+}
+
+/* ==================== LOGO ==================== */
+
+.navbar-logo {
+  font-weight: 700 !important;
+  letter-spacing: -0.5px;
+  cursor: pointer;
+  color: #0a0a0a;
+  transition: all 0.2s ease;
+  user-select: none;
+  position: relative;
+}
+
+.navbar-logo::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: #0a0a0a;
+  transition: width 0.3s ease;
+}
+
+.navbar-logo:hover::after {
+  width: 100%;
+}
+
+.navbar-logo:hover {
+  color: #333;
+}
+
+.dark .navbar-logo {
+  color: #ffffff;
+}
+
+.dark .navbar-logo::after {
+  background: #ffffff;
+}
+
+.dark .navbar-logo:hover {
+  color: #e0e0e0;
+}
+
+/* ==================== NAV LINKS ==================== */
+
+.nav-links {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.nav-link {
+  color: #666 !important;
+  font-weight: 500 !important;
+  font-size: 0.95rem !important;
+  padding: 8px 20px !important;
+  border-radius: 8px !important;
+  text-transform: none !important;
+  transition: all 0.2s ease !important;
+  position: relative;
+}
+
+.nav-link:hover {
+  background: #f5f5f5 !important;
+  color: #0a0a0a !important;
+}
+
+.nav-link.active {
+  background: #0a0a0a !important;
+  color: #ffffff !important;
+  font-weight: 600 !important;
+}
+
+.dark .nav-link {
+  color: #999 !important;
+}
+
+.dark .nav-link:hover {
+  background: #2a2a2a !important;
+  color: #ffffff !important;
+}
+
+.dark .nav-link.active {
+  background: #ffffff !important;
+  color: #0a0a0a !important;
+}
+
+.nav-link .MuiButton-startIcon {
+  margin-right: 6px;
+}
+
+/* ==================== MOBILE MENU BUTTON ==================== */
+
+.menu-button {
+  color: #0a0a0a !important;
+  transition: all 0.2s ease;
+}
+
+.menu-button:hover {
+  background: #f5f5f5 !important;
+  transform: rotate(90deg);
+}
+
+.dark .menu-button {
+  color: #ffffff !important;
+}
+
+.dark .menu-button:hover {
+  background: #2a2a2a !important;
+}
+
+/* ==================== MOBILE DRAWER ==================== */
+
+.drawer-paper {
+  width: 280px;
+  background: #ffffff !important;
+}
+
+.dark .drawer-paper {
+  background: #1a1a1a !important;
+}
+
+.mobile-drawer {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.drawer-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.dark .drawer-header {
+  border-bottom-color: #404040;
+}
+
+.drawer-title {
+  font-weight: 700;
+  color: #0a0a0a;
+}
+
+.dark .drawer-title {
+  color: #ffffff;
+}
+
+.close-btn {
+  color: #666 !important;
+}
+
+.dark .close-btn {
+  color: #999 !important;
+}
+
+.drawer-list {
+  padding: 16px 0 !important;
+  flex: 1;
+}
+
+.drawer-item {
+  padding: 16px 24px !important;
+  margin: 4px 12px !important;
+  border-radius: 8px !important;
+  transition: all 0.2s ease !important;
+  color: #666 !important;
+}
+
+.drawer-item:hover {
+  background: #f5f5f5 !important;
+  color: #0a0a0a !important;
+}
+
+.drawer-item.active {
+  background: #0a0a0a !important;
+  color: #ffffff !important;
+}
+
+.drawer-item.active .MuiListItemText-primary {
+  font-weight: 600;
+}
+
+.dark .drawer-item {
+  color: #999 !important;
+}
+
+.dark .drawer-item:hover {
+  background: #2a2a2a !important;
+  color: #ffffff !important;
+}
+
+.dark .drawer-item.active {
+  background: #ffffff !important;
+  color: #0a0a0a !important;
+}
+
+.drawer-icon {
+  display: inline-flex;
+  align-items: center;
+  margin-right: 16px;
+  color: inherit;
+}
+
+.drawer-item.active .drawer-icon {
+  color: inherit;
+}
+
+/* ==================== ANIMATIONS ==================== */
+
+@keyframes slideDown {
+  from {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.navbar {
+  animation: slideDown 0.4s ease-out;
+}
+
+/* ==================== RESPONSIVE ==================== */
+
+@media (max-width: 1024px) {
+  .navbar-toolbar {
+    padding: 16px 32px !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .navbar-toolbar {
+    padding: 12px 20px !important;
+  }
+
+  .navbar-logo {
+    font-size: 1.25rem !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .navbar-toolbar {
+    padding: 12px 16px !important;
+  }
+
+  .navbar-logo {
+    font-size: 1.1rem !important;
+  }
+
+  .drawer-paper {
+    width: 260px;
+  }
+
+  .drawer-header {
+    padding: 16px;
+  }
+
+  .drawer-item {
+    padding: 14px 20px !important;
+    margin: 4px 8px !important;
+  }
+}
+
+/* ==================== ACCESSIBILITY ==================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .menu-button:hover {
+    transform: none;
+  }
+}
+
+.nav-link:focus-visible,
+.menu-button:focus-visible,
+.close-btn:focus-visible {
+  outline: 3px solid #0066cc;
+  outline-offset: 2px;
+}
+
+/* ==================== PRINT STYLES ==================== */
+
+@media print {
+  .navbar {
+    display: none;
+  }
+}

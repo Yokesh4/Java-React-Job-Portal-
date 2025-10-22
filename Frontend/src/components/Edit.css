@@ -1,0 +1,650 @@
+/* ==================== EDIT JOB SECTION ==================== */
+
+.edit-job-section {
+  padding: 80px 0;
+  background: transparent;
+  min-height: 100vh;
+}
+
+.edit-job-container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ==================== FORM HEADER ==================== */
+
+.form-header {
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+.header-icon {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 20px;
+  background: #0a0a0a;
+  color: #fff;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.header-icon.edit-icon {
+  background: #2196f3;
+}
+
+.header-icon svg {
+  font-size: 2rem;
+}
+
+.dark .header-icon {
+  background: #ffffff;
+  color: #0a0a0a;
+}
+
+.dark .header-icon.edit-icon {
+  background: #64b5f6;
+  color: #0a0a0a;
+}
+
+.form-title {
+  font-size: 2.5rem !important;
+  font-weight: 600 !important;
+  color: #0a0a0a !important;
+  margin: 0 0 12px 0 !important;
+  letter-spacing: -0.5px;
+}
+
+.form-subtitle {
+  font-size: 1.1rem !important;
+  color: #666 !important;
+  margin: 0 !important;
+}
+
+.dark .form-title {
+  color: #ffffff !important;
+}
+
+.dark .form-subtitle {
+  color: #999 !important;
+}
+
+/* ==================== FORM PAPER ==================== */
+
+.form-paper {
+  background: #ffffff !important;
+  border: 1px solid #e0e0e0 !important;
+  border-radius: 16px !important;
+  padding: 40px !important;
+}
+
+.dark .form-paper {
+  background: #1a1a1a !important;
+  border-color: #404040 !important;
+}
+
+/* ==================== FORM GRID ==================== */
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group.full-width {
+  grid-column: 1 / -1;
+}
+
+/* ==================== FORM INPUTS ==================== */
+
+.form-input .MuiOutlinedInput-root {
+  border-radius: 10px !important;
+  transition: all 0.2s ease;
+}
+
+.form-input .MuiOutlinedInput-root:hover {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.form-input .MuiOutlinedInput-root.Mui-focused {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.form-input .MuiInputLabel-root {
+  font-weight: 500;
+}
+
+.input-icon {
+  color: #666 !important;
+}
+
+.dark .input-icon {
+  color: #999 !important;
+}
+
+.desc-icon {
+  align-self: flex-start !important;
+  margin-top: 12px !important;
+}
+
+.dark .form-input .MuiOutlinedInput-notchedOutline {
+  border-color: #404040 !important;
+}
+
+.dark .form-input .MuiOutlinedInput-root:hover .MuiOutlinedInput-notchedOutline {
+  border-color: #666 !important;
+}
+
+.dark .form-input .MuiInputLabel-root {
+  color: #999 !important;
+}
+
+.dark .form-input .MuiOutlinedInput-input {
+  color: #ffffff !important;
+}
+
+.dark .form-input .MuiFormHelperText-root {
+  color: #999 !important;
+}
+
+.dark .form-input .MuiFormHelperText-root.Mui-error {
+  color: #f44336 !important;
+}
+
+/* Error text */
+.error-text {
+  color: #f44336 !important;
+  display: block;
+  margin-bottom: 12px;
+  font-weight: 500;
+}
+
+/* ==================== SKILLS SECTION ==================== */
+
+.skills-title {
+  font-size: 1.25rem !important;
+  font-weight: 600 !important;
+  color: #0a0a0a !important;
+  margin: 0 0 20px 0 !important;
+}
+
+.dark .skills-title {
+  color: #ffffff !important;
+}
+
+.skills-section {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 24px;
+  background: #f5f5f5;
+  border-radius: 12px;
+  border: 1px solid #e0e0e0;
+}
+
+.dark .skills-section {
+  background: #0a0a0a;
+  border-color: #404040;
+}
+
+.skill-category {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.category-label {
+  font-size: 0.8rem !important;
+  font-weight: 700 !important;
+  color: #666 !important;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.dark .category-label {
+  color: #999 !important;
+}
+
+.skills-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.skill-chip {
+  border: 2px solid #e0e0e0 !important;
+  background: #ffffff !important;
+  transition: all 0.2s ease !important;
+  cursor: pointer !important;
+  font-weight: 500 !important;
+}
+
+.skill-chip:hover {
+  border-color: #2196f3 !important;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(33, 150, 243, 0.2) !important;
+}
+
+.skill-chip.selected {
+  background: #2196f3 !important;
+  color: #ffffff !important;
+  border-color: #2196f3 !important;
+}
+
+.skill-chip.selected .MuiChip-icon {
+  color: #ffffff !important;
+}
+
+.dark .skill-chip {
+  background: #1a1a1a !important;
+  border-color: #404040 !important;
+  color: #ffffff !important;
+}
+
+.dark .skill-chip .MuiChip-label {
+  color: #ffffff !important;
+}
+
+.dark .skill-chip:hover {
+  border-color: #64b5f6 !important;
+  box-shadow: 0 4px 8px rgba(100, 181, 246, 0.3) !important;
+}
+
+.dark .skill-chip.selected {
+  background: #64b5f6 !important;
+  color: #0a0a0a !important;
+  border-color: #64b5f6 !important;
+}
+
+.dark .skill-chip.selected .MuiChip-label {
+  color: #0a0a0a !important;
+}
+
+.dark .skill-chip.selected .MuiChip-icon {
+  color: #0a0a0a !important;
+}
+
+/* Selected Skills Summary */
+.selected-skills {
+  margin-top: 24px;
+  padding: 20px;
+  background: #ffffff;
+  border-radius: 12px;
+  border: 1px solid #e0e0e0;
+}
+
+.dark .selected-skills {
+  background: #1a1a1a;
+  border-color: #404040;
+}
+
+.selected-label {
+  font-size: 0.85rem !important;
+  font-weight: 600 !important;
+  color: #666 !important;
+  display: block;
+  margin-bottom: 12px;
+}
+
+.dark .selected-label {
+  color: #999 !important;
+}
+
+.selected-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.selected-chip {
+  background: #e3f2fd !important;
+  border: 1px solid #2196f3 !important;
+}
+
+.selected-chip .MuiChip-label {
+  color: #2196f3 !important;
+  font-weight: 500 !important;
+}
+
+.selected-chip .MuiChip-deleteIcon {
+  color: #2196f3 !important;
+}
+
+.selected-chip .MuiChip-deleteIcon:hover {
+  color: #1976d2 !important;
+}
+
+.dark .selected-chip {
+  background: #0d47a1 !important;
+  border-color: #64b5f6 !important;
+}
+
+.dark .selected-chip .MuiChip-label {
+  color: #64b5f6 !important;
+}
+
+.dark .selected-chip .MuiChip-deleteIcon {
+  color: #64b5f6 !important;
+}
+
+.dark .selected-chip .MuiChip-deleteIcon:hover {
+  color: #90caf9 !important;
+}
+
+/* ==================== FORM ACTIONS ==================== */
+
+.form-actions {
+  display: flex;
+  gap: 16px;
+  justify-content: flex-end;
+  margin-top: 16px;
+}
+
+.cancel-btn {
+  color: #666 !important;
+  border-color: #e0e0e0 !important;
+  padding: 10px 32px !important;
+  border-radius: 8px !important;
+  text-transform: none !important;
+  font-weight: 600 !important;
+  transition: all 0.2s ease !important;
+}
+
+.cancel-btn:hover {
+  background: #f5f5f5 !important;
+  border-color: #0a0a0a !important;
+  color: #0a0a0a !important;
+}
+
+.dark .cancel-btn {
+  color: #999 !important;
+  border-color: #404040 !important;
+}
+
+.dark .cancel-btn:hover {
+  background: #2a2a2a !important;
+  border-color: #ffffff !important;
+  color: #ffffff !important;
+}
+
+.submit-btn {
+  background: #0a0a0a !important;
+  color: #ffffff !important;
+  padding: 10px 32px !important;
+  border-radius: 8px !important;
+  text-transform: none !important;
+  font-weight: 600 !important;
+  transition: all 0.2s ease !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15) !important;
+}
+
+.submit-btn.update-btn {
+  background: #2196f3 !important;
+}
+
+.submit-btn:hover {
+  background: #333 !important;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2) !important;
+}
+
+.submit-btn.update-btn:hover {
+  background: #1976d2 !important;
+  box-shadow: 0 6px 16px rgba(33, 150, 243, 0.3) !important;
+}
+
+.submit-btn:disabled {
+  background: #e0e0e0 !important;
+  color: #999 !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+.dark .submit-btn {
+  background: #ffffff !important;
+  color: #0a0a0a !important;
+}
+
+.dark .submit-btn.update-btn {
+  background: #64b5f6 !important;
+  color: #0a0a0a !important;
+}
+
+.dark .submit-btn:hover {
+  background: #e0e0e0 !important;
+}
+
+.dark .submit-btn.update-btn:hover {
+  background: #42a5f5 !important;
+}
+
+.dark .submit-btn:disabled {
+  background: #404040 !important;
+  color: #666 !important;
+}
+
+/* ==================== LOADING SKELETONS ==================== */
+
+.edit-job-section .MuiSkeleton-root {
+  background: rgba(0, 0, 0, 0.08);
+  border-radius: 8px;
+}
+
+.dark .edit-job-section .MuiSkeleton-root {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* ==================== RESPONSIVE ==================== */
+
+@media (max-width: 968px) {
+  .edit-job-section {
+    padding: 60px 0;
+  }
+
+  .form-title {
+    font-size: 2rem !important;
+  }
+
+  .form-paper {
+    padding: 32px !important;
+  }
+
+  .form-grid {
+    gap: 24px;
+  }
+}
+
+@media (max-width: 768px) {
+  .edit-job-section {
+    padding: 50px 0;
+  }
+
+  .edit-job-container {
+    padding: 0 20px;
+  }
+
+  .form-title {
+    font-size: 1.75rem !important;
+  }
+
+  .form-subtitle {
+    font-size: 1rem !important;
+  }
+
+  .header-icon {
+    width: 56px;
+    height: 56px;
+  }
+
+  .header-icon svg {
+    font-size: 1.75rem;
+  }
+
+  .form-paper {
+    padding: 24px !important;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .form-group.full-width {
+    grid-column: 1;
+  }
+
+  .skills-section {
+    padding: 20px;
+  }
+
+  .form-actions {
+    flex-direction: column-reverse;
+  }
+
+  .cancel-btn,
+  .submit-btn {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .edit-job-container {
+    padding: 0 16px;
+  }
+
+  .form-title {
+    font-size: 1.5rem !important;
+  }
+
+  .form-subtitle {
+    font-size: 0.95rem !important;
+  }
+
+  .form-header {
+    margin-bottom: 32px;
+  }
+
+  .header-icon {
+    width: 48px;
+    height: 48px;
+    margin-bottom: 16px;
+  }
+
+  .header-icon svg {
+    font-size: 1.5rem;
+  }
+
+  .form-paper {
+    padding: 20px !important;
+    border-radius: 12px !important;
+  }
+
+  .form-grid {
+    gap: 20px;
+  }
+
+  .skills-title {
+    font-size: 1.1rem !important;
+  }
+
+  .skills-section {
+    padding: 16px;
+    gap: 20px;
+  }
+
+  .skill-chip {
+    font-size: 0.85rem !important;
+  }
+
+  .skill-chip .MuiChip-label {
+    font-size: 0.85rem !important;
+  }
+
+  .selected-skills {
+    padding: 16px;
+  }
+}
+
+/* ==================== ANIMATIONS ==================== */
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.form-paper {
+  animation: slideUp 0.5s ease-out;
+}
+
+/* ==================== ACCESSIBILITY ==================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .submit-btn:hover,
+  .skill-chip:hover {
+    transform: none !important;
+  }
+}
+
+.cancel-btn:focus-visible,
+.submit-btn:focus-visible,
+.skill-chip:focus-visible {
+  outline: 3px solid #0066cc !important;
+  outline-offset: 2px;
+}
+
+/* ==================== PRINT STYLES ==================== */
+
+@media print {
+  .edit-job-section {
+    padding: 20px 0;
+  }
+
+  .form-actions {
+    display: none;
+  }
+
+  .form-paper {
+    box-shadow: none !important;
+    border: 1px solid #000 !important;
+  }
+}
+
+/* ==================== SNACKBAR OVERRIDES ==================== */
+
+.MuiSnackbar-root .MuiAlert-filledSuccess {
+  background: #2196f3 !important;
+}
+
+.MuiSnackbar-root .MuiAlert-filledError {
+  background: #f44336 !important;
+}
+
+.dark .MuiSnackbar-root .MuiAlert-filledSuccess {
+  background: #64b5f6 !important;
+  color: #0a0a0a !important;
+}
+
+.dark .MuiSnackbar-root .MuiAlert-filledSuccess .MuiAlert-icon {
+  color: #0a0a0a !important;
+}

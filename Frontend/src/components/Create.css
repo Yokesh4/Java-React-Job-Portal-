@@ -1,0 +1,985 @@
+/* ==================== GLOBAL VARIABLES ==================== */
+:root {
+  --primary-dark: #0a0a0a;
+  --primary-light: #ffffff;
+  --accent-color: #3b82f6;
+  --success-color: #10b981;
+  --error-color: #ef4444;
+  --border-light: #e5e7eb;
+  --border-dark: #374151;
+  --bg-light: #f9fafb;
+  --bg-dark: #1a1a1a;
+  --text-primary: #111827;
+  --text-secondary: #6b7280;
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.1);
+  --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.15);
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+}
+
+/* ==================== RESET & BASE ==================== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ==================== MAIN SECTION ==================== */
+.create-job-section {
+  min-height: 100vh;
+  padding: 80px 0;
+  background: linear-gradient(135deg, #f5f7fa 0%, #f9fafb 100%);
+  position: relative;
+}
+
+.create-job-section::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 300px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  opacity: 0.05;
+  z-index: 0;
+}
+
+.create-job-container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 24px;
+  position: relative;
+  z-index: 1;
+}
+
+/* ==================== FORM HEADER ==================== */
+.form-header {
+  text-align: center;
+  margin-bottom: 48px;
+  animation: fadeInDown 0.6s ease-out;
+}
+
+.header-icon {
+  width: 72px;
+  height: 72px;
+  margin: 0 auto 24px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: var(--primary-light);
+  border-radius: var(--radius-lg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-lg);
+  transition: transform 0.3s ease;
+}
+
+.header-icon:hover {
+  transform: translateY(-4px) scale(1.05);
+}
+
+.header-icon svg {
+  width: 36px;
+  height: 36px;
+}
+
+.form-title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0 0 12px 0;
+  letter-spacing: -0.5px;
+}
+
+.form-subtitle {
+  font-size: 1.125rem;
+  color: var(--text-secondary);
+  margin: 0;
+  font-weight: 400;
+}
+
+/* ==================== NOTIFICATION ==================== */
+.notification {
+  margin-bottom: 24px;
+  padding: 16px 20px;
+  border-radius: var(--radius-md);
+  animation: slideInDown 0.4s ease-out;
+  box-shadow: var(--shadow-md);
+  backdrop-filter: blur(10px);
+}
+
+.notification.success {
+  background: rgba(16, 185, 129, 0.1);
+  border: 1px solid var(--success-color);
+  color: var(--success-color);
+}
+
+.notification.error {
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid var(--error-color);
+  color: var(--error-color);
+}
+
+.notification-content {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 500;
+}
+
+/* ==================== FORM PAPER ==================== */
+.form-paper {
+  background: var(--primary-light);
+  border-radius: var(--radius-lg);
+  padding: 48px;
+  box-shadow: var(--shadow-lg);
+  border: 1px solid var(--border-light);
+  animation: fadeInUp 0.6s ease-out;
+}
+
+/* ==================== FORM GRID ==================== */
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 32px;
+  margin-bottom: 32px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-group.full-width {
+  grid-column: 1 / -1;
+}
+
+/* ==================== FORM LABELS ==================== */
+.form-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+
+.label-icon {
+  color: var(--accent-color);
+}
+
+.required {
+  color: var(--error-color);
+  font-weight: 700;
+}
+
+.helper-text {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  margin-top: 4px;
+}
+
+/* ==================== FORM INPUTS ==================== */
+.form-input,
+.form-textarea {
+  width: 100%;
+  padding: 12px 16px;
+  border: 2px solid var(--border-light);
+  border-radius: var(--radius-sm);
+  font-size: 0.9375rem;
+  color: var(--text-primary);
+  background: var(--primary-light);
+  transition: all 0.2s ease;
+  font-family: inherit;
+}
+
+.form-input:hover,
+.form-textarea:hover {
+  border-color: #d1d5db;
+}
+
+.form-input:focus,
+.form-textarea:focus {
+  outline: none;
+  border-color: var(--accent-color);
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+}
+
+.form-input::placeholder,
+.form-textarea::placeholder {
+  color: #9ca3af;
+}
+
+.form-input.error,
+.form-textarea.error {
+  border-color: var(--error-color);
+}
+
+.form-input.error:focus,
+.form-textarea.error:focus {
+  box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.1);
+}
+
+.form-textarea {
+  resize: vertical;
+  min-height: 120px;
+  line-height: 1.6;
+}
+
+/* Character Count */
+.char-count {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  text-align: right;
+  margin-top: 4px;
+}
+
+.min-char {
+  color: var(--error-color);
+  font-weight: 500;
+}
+
+/* Error Message */
+.error-message {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--error-color);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  margin-top: 4px;
+}
+
+/* ==================== SKILLS SECTION ==================== */
+.skills-section {
+  background: var(--bg-light);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: 24px;
+  margin-top: 12px;
+}
+
+.skill-category {
+  margin-bottom: 24px;
+}
+
+.skill-category:last-child {
+  margin-bottom: 0;
+}
+
+.category-label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 12px;
+}
+
+.skills-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* ==================== SKILL CHIPS ==================== */
+.skill-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border: 2px solid var(--border-light);
+  background: var(--primary-light);
+  border-radius: 20px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.skill-chip::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  z-index: 0;
+}
+
+.skill-chip > * {
+  position: relative;
+  z-index: 1;
+}
+
+.skill-chip:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--accent-color);
+}
+
+.skill-chip.selected {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: var(--primary-light);
+  border-color: transparent;
+  font-weight: 600;
+}
+
+.skill-chip.selected::before {
+  opacity: 1;
+}
+
+.check-icon {
+  position: relative;
+  z-index: 1;
+}
+
+/* ==================== SELECTED SKILLS SUMMARY ==================== */
+.selected-skills {
+  margin-top: 24px;
+  padding: 20px;
+  background: var(--primary-light);
+  border: 2px dashed var(--border-light);
+  border-radius: var(--radius-md);
+  animation: fadeIn 0.3s ease-out;
+}
+
+.selected-label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 12px;
+}
+
+.selected-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.selected-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  background: var(--bg-light);
+  border: 1px solid var(--border-light);
+  border-radius: 16px;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.remove-chip {
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+  font-size: 1.25rem;
+  line-height: 1;
+  padding: 0;
+  width: 18px;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: all 0.2s ease;
+}
+
+.remove-chip:hover {
+  background: var(--error-color);
+  color: var(--primary-light);
+  transform: scale(1.1);
+}
+
+/* ==================== FORM ACTIONS ==================== */
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 16px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border-light);
+}
+
+.cancel-btn,
+.submit-btn {
+  padding: 12px 32px;
+  border-radius: var(--radius-sm);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: none;
+}
+
+.cancel-btn {
+  background: var(--primary-light);
+  color: var(--text-primary);
+  border: 2px solid var(--border-light);
+}
+
+.cancel-btn:hover:not(:disabled) {
+  background: var(--bg-light);
+  border-color: var(--text-primary);
+}
+
+.submit-btn {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: var(--primary-light);
+  box-shadow: var(--shadow-md);
+}
+
+.submit-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+.submit-btn:disabled,
+.cancel-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Spinner Animation */
+.spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top-color: var(--primary-light);
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ==================== ANIMATIONS ==================== */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* ==================== DARK MODE ==================== */
+.dark .create-job-section {
+  background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+}
+
+.dark .create-job-section::before {
+  opacity: 0.1;
+}
+
+.dark .form-title {
+  color: var(--primary-light);
+}
+
+.dark .form-subtitle {
+  color: #9ca3af;
+}
+
+.dark .form-paper {
+  background: var(--bg-dark);
+  border-color: var(--border-dark);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+}
+
+.dark .form-label,
+.dark .selected-label {
+  color: var(--primary-light);
+}
+
+.dark .helper-text,
+.dark .char-count {
+  color: #9ca3af;
+}
+
+.dark .form-input,
+.dark .form-textarea {
+  background: #0a0a0a;
+  border-color: var(--border-dark);
+  color: var(--primary-light);
+}
+
+.dark .form-input:hover,
+.dark .form-textarea:hover {
+  border-color: #4b5563;
+}
+
+.dark .form-input:focus,
+.dark .form-textarea:focus {
+  border-color: var(--accent-color);
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.2);
+}
+
+.dark .form-input::placeholder,
+.dark .form-textarea::placeholder {
+  color: #6b7280;
+}
+
+.dark .skills-section {
+  background: #0a0a0a;
+  border-color: var(--border-dark);
+}
+
+.dark .category-label {
+  color: #9ca3af;
+}
+
+.dark .skill-chip {
+  background: var(--bg-dark);
+  border-color: var(--border-dark);
+  color: var(--primary-light);
+}
+
+.dark .skill-chip:hover {
+  border-color: var(--accent-color);
+}
+
+.dark .skill-chip.selected {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: var(--primary-light);
+  border-color: transparent;
+}
+
+.dark .selected-skills {
+  background: var(--bg-dark);
+  border-color: var(--border-dark);
+}
+
+.dark .selected-chip {
+  background: #0a0a0a;
+  border-color: var(--border-dark);
+  color: var(--primary-light);
+}
+
+.dark .remove-chip {
+  color: #9ca3af;
+}
+
+.dark .remove-chip:hover {
+  background: var(--error-color);
+  color: var(--primary-light);
+}
+
+.dark .cancel-btn {
+  background: var(--bg-dark);
+  color: var(--primary-light);
+  border-color: var(--border-dark);
+}
+
+.dark .cancel-btn:hover:not(:disabled) {
+  background: #0a0a0a;
+  border-color: var(--primary-light);
+}
+
+.dark .form-actions {
+  border-color: var(--border-dark);
+}
+
+.dark .notification.success {
+  background: rgba(16, 185, 129, 0.15);
+}
+
+.dark .notification.error {
+  background: rgba(239, 68, 68, 0.15);
+}
+
+/* ==================== RESPONSIVE DESIGN ==================== */
+@media (max-width: 968px) {
+  .create-job-section {
+    padding: 70px 0;
+  }
+
+  .form-title {
+    font-size: 2.25rem;
+  }
+
+  .form-paper {
+    padding: 40px;
+  }
+
+  .form-grid {
+    gap: 28px;
+  }
+}
+
+@media (max-width: 768px) {
+  .create-job-section {
+    padding: 60px 0;
+  }
+
+  .create-job-container {
+    padding: 0 20px;
+  }
+
+  .form-title {
+    font-size: 2rem;
+  }
+
+  .form-subtitle {
+    font-size: 1rem;
+  }
+
+  .header-icon {
+    width: 64px;
+    height: 64px;
+    margin-bottom: 20px;
+  }
+
+  .header-icon svg {
+    width: 32px;
+    height: 32px;
+  }
+
+  .form-paper {
+    padding: 32px 24px;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .form-group.full-width {
+    grid-column: 1;
+  }
+
+  .skills-section {
+    padding: 20px;
+  }
+
+  .form-actions {
+    flex-direction: column-reverse;
+  }
+
+  .cancel-btn,
+  .submit-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .create-job-section {
+    padding: 40px 0;
+  }
+
+  .create-job-container {
+    padding: 0 16px;
+  }
+
+  .form-title {
+    font-size: 1.75rem;
+  }
+
+  .form-subtitle {
+    font-size: 0.9375rem;
+  }
+
+  .form-header {
+    margin-bottom: 32px;
+  }
+
+  .header-icon {
+    width: 56px;
+    height: 56px;
+    margin-bottom: 16px;
+  }
+
+  .header-icon svg {
+    width: 28px;
+    height: 28px;
+  }
+
+  .form-paper {
+    padding: 24px 16px;
+    border-radius: var(--radius-md);
+  }
+
+  .form-grid {
+    gap: 20px;
+  }
+
+  .form-label {
+    font-size: 0.8125rem;
+  }
+
+  .form-input,
+  .form-textarea {
+    font-size: 0.875rem;
+    padding: 10px 14px;
+  }
+
+  .skills-section {
+    padding: 16px;
+  }
+
+  .skill-chip {
+    font-size: 0.8125rem;
+    padding: 6px 12px;
+  }
+
+  .selected-skills {
+    padding: 16px;
+  }
+
+  .cancel-btn,
+  .submit-btn {
+    padding: 10px 24px;
+    font-size: 0.875rem;
+  }
+
+  .notification {
+    padding: 12px 16px;
+    font-size: 0.875rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .form-title {
+    font-size: 1.5rem;
+  }
+
+  .form-subtitle {
+    font-size: 0.875rem;
+  }
+
+  .header-icon {
+    width: 48px;
+    height: 48px;
+  }
+
+  .header-icon svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  .form-paper {
+    padding: 20px 12px;
+  }
+
+  .skills-chips {
+    gap: 8px;
+  }
+
+  .skill-chip {
+    font-size: 0.75rem;
+    padding: 5px 10px;
+  }
+}
+
+/* ==================== ACCESSIBILITY ==================== */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .submit-btn:hover,
+  .skill-chip:hover,
+  .header-icon:hover {
+    transform: none !important;
+  }
+}
+
+.form-input:focus-visible,
+.form-textarea:focus-visible,
+.skill-chip:focus-visible,
+.cancel-btn:focus-visible,
+.submit-btn:focus-visible,
+.remove-chip:focus-visible {
+  outline: 3px solid var(--accent-color);
+  outline-offset: 2px;
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .form-input,
+  .form-textarea,
+  .skill-chip {
+    border-width: 3px;
+  }
+
+  .submit-btn {
+    background: var(--primary-dark);
+  }
+}
+
+/* ==================== PRINT STYLES ==================== */
+@media print {
+  .create-job-section {
+    padding: 20px 0;
+    background: white;
+  }
+
+  .create-job-section::before {
+    display: none;
+  }
+
+  .form-actions {
+    display: none;
+  }
+
+  .form-paper {
+    box-shadow: none;
+    border: 1px solid #000;
+    page-break-inside: avoid;
+  }
+
+  .notification {
+    display: none;
+  }
+
+  .header-icon {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .skill-chip.selected {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+}
+
+/* ==================== LOADING STATES ==================== */
+.form-paper.loading {
+  pointer-events: none;
+  opacity: 0.6;
+}
+
+/* ==================== FOCUS WITHIN STYLES ==================== */
+.form-group:focus-within .form-label {
+  color: var(--accent-color);
+}
+
+.dark .form-group:focus-within .form-label {
+  color: var(--accent-color);
+}
+
+/* ==================== SCROLLBAR STYLING ==================== */
+.form-textarea::-webkit-scrollbar {
+  width: 8px;
+}
+
+.form-textarea::-webkit-scrollbar-track {
+  background: var(--bg-light);
+  border-radius: 4px;
+}
+
+.form-textarea::-webkit-scrollbar-thumb {
+  background: var(--border-light);
+  border-radius: 4px;
+}
+
+.form-textarea::-webkit-scrollbar-thumb:hover {
+  background: var(--text-secondary);
+}
+
+.dark .form-textarea::-webkit-scrollbar-track {
+  background: #0a0a0a;
+}
+
+.dark .form-textarea::-webkit-scrollbar-thumb {
+  background: var(--border-dark);
+}
+
+.dark .form-textarea::-webkit-scrollbar-thumb:hover {
+  background: #4b5563;
+}
+
+/* ==================== UTILITY CLASSES ==================== */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* ==================== TRANSITIONS ==================== */
+.form-input,
+.form-textarea,
+.skill-chip,
+.cancel-btn,
+.submit-btn,
+.remove-chip {
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ==================== HOVER EFFECTS FOR TOUCH DEVICES ==================== */
+@media (hover: none) and (pointer: coarse) {
+  .skill-chip:hover {
+    transform: none;
+    box-shadow: none;
+  }
+
+  .submit-btn:hover:not(:disabled) {
+    transform: none;
+  }
+
+  .header-icon:hover {
+    transform: none;
+  }
+}
